@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KIỂM TRA TIẾNG ANH - Sắp xếp từ & Luyện phát âm</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="bg-music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" loop></audio>
+    <audio id="correct-sound" src="https://actions.google.com/sounds/v1/events/fanfare.ogg"></audio>
+    <audio id="incorrect-sound" src="https://actions.google.com/sounds/v1/human_voices/sad_trombone.ogg"></audio>
+
+    <div id="start-screen" class="screen" style="display: block;">
+        <h1>Game Sắp Xếp Từ & Luyện Phát Âm</h1>
+        <button id="start-btn">Bắt đầu chơi</button>
+    </div>
+
+    <div id="topic-screen" class="screen">
+        <h1>Chọn Chủ đề</h1>
+        <div id="topic-buttons"></div>
+    </div>
+
+    <div id="difficulty-screen" class="screen">
+        <h1>Chọn Cấp độ</h1>
+        <button id="easy-btn" class="choice-btn">Dễ</button>
+        <button id="medium-btn" class="choice-btn">Trung bình</button>
+        <button id="hard-btn" class="choice-btn">Khó</button>
+    </div>
+    
+    <div id="quiz-container" class="screen">
+        <div id="game-view">
+            <div class="header">
+                <div class="info-bar">
+                    <span id="score-counter">Điểm: 0</span>
+                    <span id="streak-counter" style="display: none;"></span>
+                </div>
+                <div class="audio-controls">
+                    <button id="mute-btn">🔊</button>
+                    <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.3" />
+                </div>
+            </div>
+            <div id="progress-container">
+                <div id="progress-bar"></div>
+            </div>
+            <h1>Sắp xếp thành từ hoàn chỉnh</h1>
+
+            <h2 id="meaning-clue" style="color: #555; font-weight: normal; margin-bottom: 15px;"></h2>
+            <div id="image-clue-container" style="text-align: center; margin-bottom: 20px; min-height: 150px;"></div>
+
+            <div id="answer-display"></div>
+            <div id="ipa-display"></div>
+            <div id="feedback-area"></div>
+            <div id="recognition-feedback"></div>
+            
+            <div id="extra-info-area" style="display: none; text-align: left; margin-top: 20px; padding: 15px; background-color: #eef7ff; border-left: 5px solid var(--info-color); border-radius: 8px;"></div>
+            
+            <div id="words-container"></div>
+            
+            <div class="control-buttons">
+                <div id="game-actions">
+                    <button id="undo-btn">Quay lại</button>
+                    <button id="retry-btn">Làm lại</button>
+                    <button id="hint-btn">Gợi ý 💡</button>
+                    <button id="check-btn">Kiểm tra</button>
+                </div>
+                <div id="post-answer-actions" style="display: none;">
+                    <button id="speak-btn">Đọc lại 🗣️</button>
+                    <button id="record-btn">Thu âm 🎙️</button>
+                    <button id="next-btn">Câu tiếp theo</button>
+                </div>
+                <button id="end-btn">Kết thúc</button>
+            </div>
+        </div>
+        <div id="end-screen" style="display: none;">
+            <h2>Bài kiểm tra kết thúc!</h2>
+            <h3 id="final-score"></h3>
+            <p>Cảm ơn bạn đã tham gia!</p>
+            <button id="restart-btn">Chơi lại từ đầu</button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
